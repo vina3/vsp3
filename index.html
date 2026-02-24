@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EUR/USD 5-Min Trading Station</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #131722; /* Dark theme background */
+            color: white;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            padding: 15px 20px;
+            background-color: #1e222d;
+            border-bottom: 1px solid #2a2e39;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+            font-size: 22px;
+            color: #2962FF;
+        }
+        p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            color: #b2b5be;
+        }
+        .tradingview-widget-container {
+            flex-grow: 1;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>EUR/USD 5-Minute Scalping Station</h1>
+        <p>Live Chart with 200 EMA & RSI Indicators</p>
+    </header>
+
+    <div class="tradingview-widget-container">
+        <div id="tradingview_chart" style="height: 100%; width: 100%;"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+        <script type="text/javascript">
+            new TradingView.widget({
+                "autosize": true,
+                "symbol": "FX:EURUSD",
+                "interval": "5", // 5-minute timeframe
+                "timezone": "Etc/UTC",
+                "theme": "dark",
+                "style": "1", // Candlestick chart
+                "locale": "en",
+                "enable_publishing": false,
+                "backgroundColor": "#131722",
+                "gridColor": "#1f293d",
+                "hide_top_toolbar": false,
+                "hide_legend": false,
+                "save_image": false,
+                "container_id": "tradingview_chart",
+                "studies": [
+                    "RSI@tv-basicstudies",      // Adds Relative Strength Index
+                    "MASimple@tv-basicstudies"  // Adds Simple Moving Average (You can change settings in UI)
+                ]
+            });
+        </script>
+    </div>
+    </body>
+</html>
